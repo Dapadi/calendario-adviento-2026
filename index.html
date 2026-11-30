@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#081522" />
+    <meta name="description" content="Calendario de Adviento: una propuesta diaria para abrir el corazón." />
+    <title>Calendario de Adviento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow"><span class="spark">✦</span> Adviento 2026 <span class="line"></span> Cada día cuenta</div>
+        <h1>Calendario de<br /><em>Adviento</em></h1>
+        <p class="intro">Un camino de pequeños gestos para preparar el corazón<br class="desktop" /> y acercarnos juntos a la Navidad.</p>
+        <div class="status-row">
+          <div class="date-chip"><span class="dot"></span><span id="todayLabel">Preparando tu camino</span></div>
+          <div class="progress-wrap"><span id="progressText">0 de 26 abiertos</span><div class="progress"><span id="progressBar"></span></div></div>
+        </div>
+      </header>
+
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <div class="section-heading"><div><p class="section-kicker">Tu recorrido</p><h2 id="calendar-title">Abre una puerta cada día</h2></div><p class="hint">Las puertas se desbloquean<br class="desktop" /> según la fecha.</p></div>
+        <div id="calendar" class="calendar-grid"></div>
+      </section>
+
+      <footer><span>Un momento para parar, escuchar y abrir el corazón.</span><span class="footer-mark">✦</span></footer>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close="true"></div><article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" data-close="true" aria-label="Cerrar">×</button><div class="modal-top"><span id="modalDate" class="modal-date"></span><span class="open-label">PUERTA ABIERTA</span></div><h2 id="modalTitle"></h2><p id="modalCopy" class="modal-copy"></p><div class="quote"><span>“</span><p id="modalPrayer"></p></div><a id="songLink" class="song-link" target="_blank" rel="noreferrer"><span class="play">▶</span><span><small>CANCIÓN DEL DÍA</small><strong>Escuchar en YouTube</strong></span><span class="arrow">↗</span></a></article></div>
+    <script src="app.js"></script>
+  </body>
+</html>
