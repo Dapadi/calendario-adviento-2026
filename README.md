@@ -1,16 +1,18 @@
-# Calendario de Adviento
+# Calendario de Adviento 2026
 
-Web estática responsive preparada para publicar en GitHub Pages o Vercel.
+Sitio estático responsive para acompañar el Adviento con una propuesta diaria, una oración y una canción.
 
-## Uso local
+## Estructura
 
-Abre `index.html` directamente o sirve esta carpeta con cualquier servidor estático.
+El código fuente vive en `src/`, con datos, persistencia local, interfaz y estilos separados. Las decisiones técnicas están documentadas en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Publicar en Vercel
+## Desarrollo y producción
 
-1. Sube este proyecto a un repositorio de GitHub.
-2. Importa el repositorio en Vercel.
-3. Mantén el framework como `Other` y deja el directorio raíz sin cambios.
-4. No necesita variables de entorno ni proceso de build.
+```bash
+npm install
+npm run dev
+npm run check
+npm run build
+```
 
-La fecha de desbloqueo está centralizada en `app.js` mediante `todayIso`, para que el calendario pueda probarse o adaptarse fácilmente.
+Vercel detectará Vite automáticamente y usará `dist` como directorio de salida.
