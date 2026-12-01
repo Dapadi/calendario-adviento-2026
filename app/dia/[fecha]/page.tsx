@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, Sprout } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { adventDays, christmasEve } from '@/data/advent-2026';
 import { getUnlockState, isCalendarDate, isDayUnlocked, serverNow } from '@/lib/dates';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -54,19 +54,16 @@ export default async function DayPage({ params }: { params: Promise<{ fecha: str
       </header>
       <div className="daily-wrap daily-sections">
         <section className="daily-reading">
-          <p className="daily-kicker"><BookOpen size={18} aria-hidden /> La palabra de hoy</p>
-          <h2>Escucha el Evangelio</h2>
+          <h2>Evangelio</h2>
           <Gospel {...day.gospel} />
           <p>{day.reflection}</p>
         </section>
         <section className="daily-purpose">
-          <p className="daily-kicker"><Sprout size={18} aria-hidden /> La fe se hace vida</p>
           <h2>Tu propósito de hoy</h2>
           <p>{day.challenge}</p>
           {day.alternativeChallenge && <p className="daily-alternative">{day.alternativeChallenge}</p>}
         </section>
         {day.isChristmasEve && <section className="daily-reading">
-          <p className="daily-kicker">Un momento especial</p>
           <h2>Celebración de Nochebuena</h2>
           {getUnlockState(now).christmasEveUnlocked ? <>
             <h3>{christmasEve.title}</h3>

@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
-import { Check, LockKeyhole, ArrowUpRight } from 'lucide-react';
+import { Check, ArrowUpRight } from 'lucide-react';
 import { loadProgress, saveValidatedDate } from '@/lib/storage';
 import './calendar.css';
 
@@ -59,9 +59,8 @@ export function Calendar({ initial }: { initial: State }) {
   return (
     <div className="advent-gallery">
       <header className="gallery-heading">
-        <p className="eyebrow">Calendario de Adviento · 2026</p>
-        <h1>Un camino de <em>encuentros</em></h1>
-        <p>Hay una luz esperándote detrás de cada puerta.</p>
+        <p className="eyebrow">Noviembre — diciembre de 2026</p>
+        <h1>El calendario</h1>
       </header>
       <section className="gallery-arcade" aria-label="Puertas del calendario">
         <div className="gallery-register">
@@ -94,8 +93,8 @@ export function Calendar({ initial }: { initial: State }) {
                   </motion.span>
                 </button>
                 <span className="gallery-caption" aria-hidden="true">
-                  {done ? <Check /> : unlocked ? <ArrowUpRight /> : <LockKeyhole />}
-                  {current && 'Hoy · '}{done ? 'Vivido' : unlocked ? 'Abrir' : 'Cerrada'}
+                  {done ? <Check /> : unlocked ? <ArrowUpRight /> : null}
+                  {current && 'Hoy · '}{done ? 'Vivido' : unlocked ? 'Abrir' : ''}
                 </span>
               </div>
             );
@@ -105,9 +104,8 @@ export function Calendar({ initial }: { initial: State }) {
       </section>
       <section id="corona" className="gallery-wreath" aria-labelledby="corona-title">
         <div className="gallery-wreath-copy">
-          <p className="eyebrow">Cuatro domingos · Una esperanza</p>
           <h2 id="corona-title">La corona de Adviento</h2>
-          <p>Cada luz nos acerca un poco más a la Navidad.</p>
+          <p>Se enciende una vela cada domingo de Adviento.</p>
           <p className="gallery-reading" role="status">{chosen === null ? 'Elige una vela para descubrir su significado.' : candles[chosen][1]}</p>
         </div>
         <div className="gallery-candles">
