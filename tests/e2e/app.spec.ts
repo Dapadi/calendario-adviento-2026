@@ -6,12 +6,10 @@ const first = '2026-11-29';
 test('calendario refleja la fecha real del servidor y sus cuatro velas', async ({ page, request }) => {
   const state = await (await request.get('/api/fecha')).json();
   await page.goto('/calendario');
-  const doors = page.locator('.door');
-  await expect(doors).toHaveCount(27);
   for (const day of adventDays) {
-    const door = page.getByRole('button', { name: new RegExp(`^${day.date},`) });
-    if (day.date <= state.date) await expect(door).toBeEnabled();
-    else await expect(door).toBeDisabled();
+    const link = page.locator(`.journal-index a[href="/dia/${day.date}"]`);
+    if (day.date <= state.date) await expect(link).toBeVisible();
+    else await expect(link).toHaveCount(0);
   }
   await expect(page.locator('.candle')).toHaveCount(4);
   await expect(page.locator('.candle.lit')).toHaveCount(state.candles);
@@ -43,7 +41,7 @@ test('completar un día persiste tras recargar y la oración se cierra con Escap
   await expect(page.getByText('Que esta luz te acompañe durante el día.')).toBeVisible();
   await page.reload();
   await page.goto('/calendario');
-  await expect(page.getByRole('button', { name: /^2026-11-29,.*completado/ })).toBeVisible();
+  await expect(page.getByText('Has vivido 1 de los 26 días de Adviento.')).toBeVisible();
   await expect(page.locator('.candle.lit')).toHaveCount(state.candles);
 });
 

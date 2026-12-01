@@ -26,7 +26,7 @@ test('la puerta se abre con teclado y el diálogo devuelve el foco al salir', as
   test.skip(date < '2026-11-29', 'El primer encuentro sigue cerrado.');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/calendario');
-  const door = page.getByRole('button', { name: /^2026-11-29,/ });
+  const door = page.locator('.journal-index a[href="/dia/2026-11-29"]');
   await door.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/dia\/2026-11-29$/);

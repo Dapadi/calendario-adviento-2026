@@ -1,3 +1,4 @@
+@media(prefers-reduced-motion:no-preference){.daily .daily-wrap h1{animation:reading-arrives .18s ease-out both}@keyframes reading-arrives{from{opacity:.55}to{opacity:1}}}
 .daily {
   --paper: #f6efdf;
   --ink: #2e2825;
