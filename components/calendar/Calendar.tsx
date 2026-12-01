@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Check, ArrowUpRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { loadProgress, saveValidatedDate } from '@/lib/storage';
 import './calendar.css';
 
@@ -28,8 +28,6 @@ export function Calendar({ initial, titles }: { initial: State; titles: Record<s
   const [state, setState] = useState(initial);
   const [completed, setCompleted] = useState<string[]>([]);
   const [chosen, setChosen] = useState<number | null>(null);
-  const latest = dates.filter(date => date <= state.date).at(-1);
-  const previous = dates.filter(date => latest && date < latest).reverse();
   const lived = dates.slice(0, -1).filter(date => completed.includes(date)).length;
 
   useEffect(() => {
@@ -61,16 +59,24 @@ export function Calendar({ initial, titles }: { initial: State; titles: Record<s
   return (
     <div className="advent-gallery">
       <div className="journal-index">
-        <header><p>Calendario de Adviento · 2026</p><h1>Encuentros</h1></header>
-        {latest && <section className="journal-today" id="hoy">
-          <div className="journal-date"><strong>{Number(latest.slice(8))}</strong><span>{month(latest)}</span></div>
-          <div><p>{latest === state.date ? 'Hoy' : 'Navidad'}</p><h2>{titles[latest] ?? 'Encuentro del día'}</h2>
-          <Link className="journal-open" href={'/dia/' + latest}>Abrir el encuentro <ArrowUpRight size={17}/></Link></div>
-        </section>}
-        {previous.length > 0 && <section><h2>Días anteriores</h2><ul className="journal-list">{previous.map(date =>
-          <li key={date}><Link href={'/dia/' + date}><time dateTime={date}>{Number(date.slice(8))} {month(date).slice(0,3)}.</time>
-          <span>{titles[date] ?? 'Encuentro'}</span>{completed.includes(date) ? <Check aria-label="Vivido"/> : <ArrowUpRight aria-hidden/>}</Link></li>
-        )}</ul></section>}
+        <header><p>29 de noviembre — 25 de diciembre de 2026</p><h1>Calendario de Adviento</h1></header>
+        <section className="week-grid" aria-label="Calendario por semanas">
+          {['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(label =>
+            <span className="weekday" aria-hidden="true" key={label}>{label}</span>
+          )}
+          {dates.map(date => {
+            const today = date === state.date;
+            const lived = completed.includes(date);
+            const label = Number(date.slice(8)) + ' de ' + month(date);
+            const content = <><time dateTime={date}>{Number(date.slice(8))}</time>
+              <small>{today ? 'Hoy' : month(date).slice(0,3)}</small>
+              {lived && <Check size={12} aria-hidden/>}</>;
+            return date <= state.date
+              ? <Link className="week-day" href={'/dia/' + date} key={date} aria-current={today ? 'date' : undefined}
+                  aria-label={[label,today && 'Hoy',titles[date],lived && 'Vivido'].filter(Boolean).join(', ')}>{content}</Link>
+              : <span className="week-day" key={date} aria-disabled="true" aria-label={label + ', pendiente'}>{content}</span>;
+          })}
+        </section>
         {state.nextUnlockDate && <p className="journal-next">El próximo encuentro se abre el {Number(state.nextUnlockDate.slice(8))} de {month(state.nextUnlockDate)} a las 00:00 (Madrid).</p>}
         <p className="journal-progress">Has vivido {lived} de los 26 días de Adviento.</p>
       </div>

@@ -5,6 +5,16 @@
   color: #f4e9d6;
 }
 .journal-index {max-width:54rem;margin:auto;padding:clamp(2rem,6vw,5rem) 1.4rem}
+.week-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.weekday {text-align:center;padding:.5rem 0;color:#d4c8b7;font-size:.78rem}
+.week-day {position:relative;display:grid;align-content:center;justify-items:center;min-height:clamp(56px,8vw,82px);border:1px solid #797b75;background:#23322e;color:#f5eedb;text-decoration:none}
+.week-day:nth-child(8) {grid-column:7}
+.week-day time {font:500 clamp(1.35rem,4vw,2.4rem)/1 var(--serif)}
+.week-day small {font-size:.7rem}
+.week-day svg {position:absolute;top:3px;right:3px}
+a.week-day:hover {border-color:#f2d293}
+.week-day[aria-current=date] {background:#ebd5ac;color:#1b2926;font-weight:bold}
+.week-day[aria-disabled=true] {background:transparent;color:#a6aeb9;border-color:#38404e}
 .journal-index header p,.journal-today p,.journal-next,.journal-progress {color:#d2c7b6;font-size:.9rem}
 .journal-index h1 {font-size:clamp(3rem,7vw,5rem);margin:.3rem 0 1.5rem}
 .journal-today {display:flex;align-items:center;gap:clamp(1rem,5vw,4rem);padding:2rem 0;border-block:1px solid #736750;margin-bottom:2rem}
