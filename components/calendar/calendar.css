@@ -1,0 +1,162 @@
+.advent-gallery {
+  --brass: #dfbd88;
+  --rule: #9f815345;
+  background: #0e1624;
+  color: #f4e9d6;
+}
+.gallery-heading {
+  padding: clamp(5rem, 10vw, 9rem) var(--gutter) 4rem;
+  text-align: center;
+  background: linear-gradient(0deg, #0e1624, transparent 45%), linear-gradient(#10182770, #111a2a99), url('/images/bethlehem-night.svg') center 58% / cover;
+}
+.gallery-heading p { margin-inline: auto; }
+.gallery-heading h1 { margin: .6rem 0 1rem; font-size: clamp(3rem, 7vw, 6.5rem); }
+.gallery-heading em { color: var(--brass); }
+.gallery-arcade, .gallery-wreath {
+  width: min(90%, 1120px);
+  margin-inline: auto;
+}
+.gallery-register {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--rule);
+  color: #d6caba;
+  font-size: .81rem;
+}
+.gallery-register span:first-child, .gallery-caption, .gallery-leaf small {
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.gallery-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 2.25rem clamp(1rem, 2.5vw, 2rem);
+  padding: 2.5rem 0;
+}
+.gallery-bay { text-align: center; scroll-margin-top: 6rem; }
+.gallery-bay .arcade-door {
+  --arch: 50% 50% 1% 1% / 38% 38% 1% 1%;
+  --wood: #414653;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: .74;
+  padding: 0;
+  border-radius: var(--arch);
+  border: 1px solid #84776a;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 85%, #fff2c9, #ba894f 50%, #37303a);
+  box-shadow: 0 4px 0 #484447, 0 7px 0 #222937, 0 12px 20px #060a1380;
+}
+.gallery-bay:nth-child(3n + 2) .arcade-door { --arch: 48% 48% 1% 1% / 22% 22% 1% 1%; --wood: #38494a; }
+.gallery-bay:nth-child(3n) .arcade-door { --arch: 4px; --wood: #494050; }
+.gallery-bay .arcade-door.available { --wood: #644936; }
+.gallery-bay .arcade-door.current { border-color: #f7cd89; box-shadow: 0 0 32px #e5af542e, 0 5px 0 #796248; }
+.gallery-bay .arcade-door::before, .gallery-bay .arcade-door::after { content: none; }
+.gallery-bay .arcade-door:disabled { filter: none; }
+.gallery-leaf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 17%;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 49.4%, #0e141dd9 50%, #ffffff12 50.8%, transparent 51.2%),
+    repeating-linear-gradient(90deg, transparent 0 15px, #00000017 16px, transparent 18px),
+    linear-gradient(145deg, var(--wood), #19212c);
+  box-shadow: inset 0 0 0 4px #34353a, inset 0 0 0 5px #9b897366, inset 0 0 0 10px #171e27;
+}
+.gallery-leaf::before { content: ''; position: absolute; inset: 12px; border: 1px solid #c1ac8966; border-radius: inherit; }
+.gallery-leaf strong { z-index: 1; font: 500 clamp(2.5rem, 4.5vw, 4rem)/1 var(--serif); }
+.gallery-leaf small { z-index: 1; color: #ead6b6; }
+.gallery-fan {
+  position: absolute;
+  inset: 9% 15% auto;
+  height: 28%;
+  border: 1px solid #ac9775a8;
+  border-radius: 100% 100% 0 0 / 195% 195% 0 0;
+  background: repeating-conic-gradient(from -90deg at 50% 100%, #b5a08499 0 1deg, transparent 2deg 30deg), linear-gradient(#232d3c, #5d5a54);
+}
+.available .gallery-fan { background-color: #a1794b; background-blend-mode: normal, luminosity; }
+.gallery-caption { display: inline-flex; align-items: center; gap: .35rem; margin-top: .95rem; color: #d6caba; }
+.gallery-caption svg { width: .85rem; height: .85rem; }
+.gallery-next { margin: .5rem auto 3rem; text-align: center; color: var(--muted); }
+.gallery-wreath {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--rule);
+  padding: clamp(3rem, 7vw, 7rem) 0;
+}
+.gallery-wreath h2 { font-size: clamp(2.7rem, 5vw, 4.5rem); margin: .6rem 0 1rem; }
+.gallery-reading { min-height: 3.4em; color: #dec39b; font-family: var(--serif); font-size: 1.25rem; }
+.gallery-candles {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  min-height: 250px;
+  padding: 0 4% 64px;
+  background: radial-gradient(ellipse at center, #7f60332b, transparent 70%);
+}
+.gallery-evergreen {
+  position: absolute;
+  z-index: -1;
+  width: 93%;
+  aspect-ratio: 1;
+  bottom: 64px;
+  transform: translateY(50%) scaleY(.21);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 18px #293e35, 0 22px 12px #070d16;
+}
+.gallery-evergreen i {
+  position: absolute;
+  left: 46%;
+  top: 0;
+  width: 8%;
+  height: 50%;
+  transform-origin: center bottom;
+  transform: rotate(var(--angle));
+}
+.gallery-evergreen i::before {
+  content: '';
+  display: block;
+  height: 30%;
+  border-radius: 0 100%;
+  transform: rotate(-34deg);
+  background: linear-gradient(60deg, #263e35 47%, #677352 49%, #435742 51%);
+}
+.gallery-candles .candle {
+  width: clamp(44px, 5vw, 60px);
+  height: 110px;
+  border-radius: 40% 40% 8% 8% / 5% 5% 3% 3%;
+  background: linear-gradient(90deg, #4a335b, #a080a6 31%, #84638d 67%, #493453);
+  box-shadow: inset 0 3px 1px #c1a4bc, inset 0 -4px 8px #271c3544;
+}
+.gallery-candles .candle:nth-of-type(2n) { height: 128px; }
+.gallery-candles .candle.rose { background: linear-gradient(90deg, #855066, #d19aa7 38%, #995e74); }
+.gallery-candles .candle:not(.lit)::after { content: none; }
+.gallery-candles .candle small { top: calc(100% + 2.1rem); font-size: .82rem; }
+.gallery-candles .candle[aria-pressed='true'] small { color: var(--brass); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .gallery-wreath { grid-template-columns: 1fr; gap: 0; }
+  .gallery-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .gallery-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-bay .arcade-door:hover { transform: none; }
+  .gallery-candles .lit::after { animation: none; }
+}

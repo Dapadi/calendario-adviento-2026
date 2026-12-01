@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export function ShareCalendar(){const [message,setMessage]=useState('');async function share(){const data={title:'Calendario de Adviento',text:'Te invito a vivir este Adviento de una manera diferente. Cada día, una canción, una oración y un pequeño gesto para acercarnos a Jesús.',url:new URL('/',window.location.href).href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);setMessage('Enlace copiado.')}}catch{setMessage('Puedes copiar la dirección de esta página.')}}return <div className="share-calendar"><button className="button button-ghost" onClick={share}>Compartir el calendario ↗</button><p role="status">{message}</p></div>}

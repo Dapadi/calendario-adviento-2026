@@ -1,0 +1,64 @@
+.daily {
+  --paper: #f6efdf;
+  --ink: #2e2825;
+  --edge: #cbbfa9;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.daily-wrap { width: min(68rem, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.daily-hero, .daily-locked {
+  color: #fbf3e5;
+  background: linear-gradient(90deg, #0b1226 0%, #11192cd9 40%, #11192c26),
+    url('/images/bethlehem-night.svg') center 56% / cover, #111d35;
+}
+.daily-christmas .daily-hero { background-color: #775449; background-blend-mode: normal, luminosity; }
+.daily-hero { padding: 1.5rem 0 clamp(3.5rem, 7vw, 6rem); border-bottom: 4px solid #bd9b69; }
+.daily-back, .daily-download { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .9rem; }
+.daily-hero .daily-back { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.daily h1 { margin: .22em 0; max-width: 15ch; font-size: clamp(3rem, 7.5vw, 6.6rem); letter-spacing: -.045em; }
+.daily h2 { margin: .3em 0 .65em; font-size: clamp(2rem, 4vw, 3.55rem); letter-spacing: -.035em; }
+.daily p { line-height: 1.7; }
+.daily .daily-kicker { display: flex; align-items: center; gap: .65em; margin: 0; font: 700 .74rem/1.5 var(--sans); color: #714c32; letter-spacing: .14em; text-transform: uppercase; }
+.daily-hero .daily-kicker, .daily-locked .daily-kicker, .daily-prayer .daily-kicker { color: #f0cf9b; }
+.daily-feast { margin: 0; font: italic 1.4rem var(--serif); }
+.daily-sections { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.daily-sections > * { min-width: 0; }
+.daily-reading { align-self: center; }
+.daily-gospel { margin: 1.5rem 0; padding-left: 1.4rem; border-left: 2px solid #a37a46; }
+.daily-gospel p, .daily-prayer blockquote { font: 500 clamp(1.5rem, 2.6vw, 2.15rem)/1.38 var(--serif); margin: 0 0 .65em; }
+.daily-gospel cite, .daily-note { font: .86rem/1.6 var(--sans); }
+.daily-purpose, .daily-prayer { padding: clamp(1.5rem, 3vw, 3rem); }
+.daily-purpose { align-self: start; background: #e9e0cd; border-top: 3px solid #92774e; }
+.daily-purpose > p:last-child, .daily-reading > p:last-child { margin-bottom: 0; }
+.daily-alternative { padding-top: 1rem; border-top: 1px solid #b4a68d; }
+.daily-music { align-self: center; }
+.daily-track { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 0; border-block: 1px solid var(--edge); margin-bottom: 1rem; }
+.daily-track strong { font: 600 1.55rem/1.2 var(--serif); }
+.daily-track p { margin: 0; }
+.daily-record { flex: none; width: 3.3rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #312b37 4%, #d6a977 5% 23%, transparent 24%), repeating-radial-gradient(#272332 0 3px, #464050 4px 5px); }
+.daily-track button { flex: none; margin-left: auto; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; color: var(--paper); background: #313048; }
+.daily-music iframe { display: block; width: 100%; aspect-ratio: 16/9; margin: 1rem 0; }
+.daily-note { margin: .5rem 0 0; }
+.daily-prayer, .daily-dialog { background: radial-gradient(ellipse at top right, #493745, #1b2235 70%); color: #fff5e7; }
+.daily-prayer blockquote { font-style: italic; font-size: 1.6rem; }
+.daily-dialog { margin: auto; width: min(34rem, calc(100% - 2rem)); max-height: 90dvh; padding: clamp(1.5rem, 5vw, 4rem); border: 1px solid #b99b73; text-align: center; }
+.daily-dialog::backdrop { background: #070e20df; }
+.daily-dialog svg { color: #e4bd80; }
+.daily-finish, .daily-share { grid-column: 1 / -1; border-top: 1px solid var(--edge); padding-top: 2rem; }
+.daily-finish .button:disabled { opacity: 1; background: #ddd6c7; border-color: #b6ab95; color: #39342d; }
+.daily-share { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.daily-share canvas { width: 100%; height: auto; display: block; }
+.daily-download { display: flex; width: fit-content; margin-top: .5rem; }
+.daily [role=status]:empty { margin: 0; }
+.daily [role=status]:not(:empty) { margin: 1rem 0 0; }
+.daily-locked { min-height: 65svh; padding: clamp(3rem, 8vw, 8rem) var(--gutter); }
+.daily :focus-visible { outline: 3px solid #885822; outline-offset: 4px; }
+.daily-hero :focus-visible, .daily-prayer :focus-visible, .daily-locked :focus-visible { outline-color: #f3d5a0; }
+@media (max-width: 720px) {
+  .daily-sections, .daily-share { grid-template-columns: minmax(0, 1fr); }
+  .daily-hero { background-position: 63% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily .button { transition: none; transform: none; }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080f20"/><stop offset=".57" stop-color="#192540"/><stop offset="1" stop-color="#8a685b"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#f9dca1" stop-opacity=".75"/><stop offset=".18" stop-color="#d9aa79" stop-opacity=".25"/><stop offset="1" stop-color="#d9aa79" stop-opacity="0"/></radialGradient>
+ <linearGradient id="far" x2="0" y2="1"><stop stop-color="#4c4856"/><stop offset="1" stop-color="#232a39"/></linearGradient>
+ <linearGradient id="near" x2="0" y2="1"><stop stop-color="#202637"/><stop offset="1" stop-color="#090f1d"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+<circle fill="url(#halo)" cx="1010" cy="510" r="390"/>
+<g fill="#f8e8c8" opacity=".7"><circle cx="112" cy="109" r="1.6"/><circle cx="245" cy="212" r="1"/><circle cx="335" cy="75" r="1.4"/><circle cx="418" cy="262" r="1"/><circle cx="538" cy="130" r="1.5"/><circle cx="638" cy="242" r="1.1"/><circle cx="754" cy="81" r="1"/><circle cx="862" cy="185" r="1.5"/><circle cx="1137" cy="95" r="1.2"/><circle cx="1280" cy="197" r="1.5"/><circle cx="1404" cy="77" r="1"/><circle cx="1512" cy="287" r="1.5"/><circle cx="1450" cy="365" r="1"/><circle cx="216" cy="341" r="1"/><circle cx="585" cy="367" r="1"/><circle cx="1181" cy="339" r="1"/></g>
+<g transform="translate(1010 245)" fill="#fff1cf"><path d="M0-46 3-5 20 0 3 5 0 46-3 5-20 0-3-5Z"/><circle r="4"/></g>
+<path d="M0 642 163 535 302 612 456 489 663 636 802 536 1005 650 1197 502 1393 605 1510 535 1600 584v416H0Z" fill="url(#far)"/>
+<path d="M0 730 210 623 375 708 576 609 760 703 950 620 1100 690 1262 604 1440 691 1600 619v381H0Z" fill="#282c3b"/>
+<g fill="#171d2a"><path d="M775 692v-38h16v-15h24v53zm46 0v-53h16v-21h22v21h19v53zm64 0v-28h16v-16h24v44zm47 0v-46h15v-15h23v15h15v46zm59 0v-35h18v-14h22v49zm46 0v-26h13v-15h24v41z"/><path d="M837 618q11-18 22 0z"/><path d="M947 631q11-18 23 0z"/></g>
+<g fill="#edbf7d" opacity=".7"><path d="M800 671h4v7h-4zm44-11h4v7h-4zm20 11h4v7h-4zm89-7h4v7h-4zm54 9h4v7h-4z"/></g>
+<path d="M0 782Q230 689 432 774T844 774q244-102 415-25t341-7v258H0Z" fill="url(#near)"/>
+<path d="M0 923q244-103 489-50t433 2q276-88 678 16v109H0Z" fill="#080f1c"/>
+<path d="M830 1000q85-119 137-211-20 99-69 211Z" fill="#a8866b" opacity=".12"/>
+</svg>
